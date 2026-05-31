@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Richard Sandoval — Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    /* ─── RESET & BASE ─────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #f5f2eb;
+      --ink:       #1a1814;
+      --muted:     #7a7468;
+      --accent:    #c8622a;
+      --card-bg:   #ffffff;
+      --border:    #e2ddd6;
+      --nav-h:     64px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 16px;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ──────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      height: var(--nav-h);
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5vw;
+      z-index: 100;
+    }
+
+    .nav-logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.2rem;
+      color: var(--ink);
+      text-decoration: none;
+      letter-spacing: 0.01em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a.active {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .nav-links a:hover { color: var(--accent); }
+
+    /* ─── SECTIONS ─────────────────────────────────── */
+    section {
+      padding: 100px 5vw;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    section:first-of-type { padding-top: calc(var(--nav-h) + 80px); }
+
+    /* ─── HERO ─────────────────────────────────────── */
+    #home {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 1.5rem;
+      max-width: 100%;
+      padding-left: 5vw;
+      padding-right: 5vw;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .hero-name {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(3rem, 8vw, 7rem);
+      line-height: 1.05;
+      color: var(--ink);
+      max-width: 900px;
+    }
+
+    .hero-name em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-bio {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 520px;
+      line-height: 1.7;
+    }
+
+    .hero-cta {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.75rem 1.75rem;
+      border-radius: 4px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: all 0.2s;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--ink);
+      color: var(--bg);
+    }
+
+    .btn-primary:hover {
+      background: var(--accent);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--ink);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* ─── SECTION HEADINGS ─────────────────────────── */
+    .section-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .section-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      line-height: 1.15;
+      margin-bottom: 2.5rem;
+    }
+
+    /* ─── ABOUT ────────────────────────────────────── */
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .about-text p {
+      color: var(--muted);
+      margin-bottom: 1rem;
+      font-size: 1.05rem;
+      line-height: 1.8;
+    }
+
+    .about-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .detail-item {
+      border-left: 2px solid var(--accent);
+      padding-left: 1.25rem;
+    }
+
+    .detail-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .detail-value {
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    /* ─── PROJECTS ─────────────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .project-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transition: box-shadow 0.2s, transform 0.2s, border-color 0.2s;
+    }
+
+    .project-card:hover {
+      box-shadow: 0 8px 32px rgba(0,0,0,0.08);
+      transform: translateY(-3px);
+      border-color: var(--accent);
+    }
+
+    .project-tag {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    .project-title {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.4rem;
+      line-height: 1.2;
+    }
+
+    .project-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.65;
+      flex: 1;
+    }
+
+    .project-link {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--accent);
+      margin-top: 0.5rem;
+    }
+/* ── MODAL ─────────────────────────────────────── */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0.95);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 2.5rem;
+  width: 90%;
+  max-width: 600px;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 300;
+  flex-direction: column;
+  gap: 1rem;
+  opacity: 0;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.modal.open {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.modal-close {
+  align-self: flex-end;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--muted);
+  cursor: pointer;
+  margin-bottom: 0.5rem;
+  transition: color 0.2s;
+}
+
+.modal-close:hover { color: var(--accent); }
+
+.modal-title {
+  font-family: 'DM Serif Display', serif;
+  font-size: 1.8rem;
+  line-height: 1.2;
+  color: var(--ink);
+}
+
+.modal-body {
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.modal-cta {
+  align-self: flex-start;
+  margin-top: 0.5rem;
+}
+
+.modal-images {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.modal-image {
+  width: 40%;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  object-fit: contain;
+}
+
+/* Keep card cursor as pointer since it's clickable */
+.project-card { cursor: pointer; }
+
+
+    /* ─── RESUME ───────────────────────────────────── */
+    .resume-section {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 2rem 2.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .resume-section h3 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.3rem;
+      margin-bottom: 1.5rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .resume-item {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem 2rem;
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--border);
+      align-items: start;
+    }
+
+    .resume-item:last-child { border-bottom: none; }
+
+    .resume-role { font-weight: 500; }
+    .resume-org { color: var(--muted); font-size: 0.9rem; }
+    .resume-date { color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+
+    .skills-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+    }
+
+    .skill-chip {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 100px;
+      padding: 0.35rem 0.9rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    /* ─── CONTACT ──────────────────────────────────── */
+    .contact-wrapper {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: start;
+    }
+
+    .contact-info p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      line-height: 1.75;
+      margin-bottom: 2rem;
+    }
+
+    .contact-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .contact-link:hover { color: var(--accent); }
+
+    .contact-link .icon {
+      width: 36px;
+      height: 36px;
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+    }
+
+    /* Simple contact form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    label {
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    input, textarea {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 0.75rem 1rem;
+      font-family: inherit;
+      font-size: 1rem;
+      color: var(--ink);
+      transition: border-color 0.2s;
+      outline: none;
+      resize: vertical;
+    }
+
+    input:focus, textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* ─── FOOTER ───────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    /* ─── DIVIDER ──────────────────────────────────── */
+    .divider {
+      border: none;
+      border-top: 1px solid var(--border);
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    /* ─── RESPONSIVE ───────────────────────────────── */
+    @media (max-width: 700px) {
+      .about-grid, .contact-wrapper {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      .nav-links {
+        gap: 1.25rem;
+      }
+
+      .hero-cta { flex-direction: column; }
+      .btn { text-align: center; }
+
+      .resume-item { grid-template-columns: 1fr; }
+    }
+
+    /* ─── FADE-IN ANIMATION ────────────────────────── */
+    .fade-in {
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── NAVIGATION ───────────────────────────────── -->
+  <nav>
+    <a href="#home" class="nav-logo">Richard Sandoval</a>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#resume">Resume</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── HERO ─────────────────────────────────────── -->
+  <section id="home">
+    <p class="hero-eyebrow">Hello, I'm</p>
+    <h1 class="hero-name">Richard <em>Sandoval</em></h1>
+    <p class="hero-bio" style="font-size:1.4rem; font-weight:500; color: var(--ink); margin-bottom: 0.5rem;">
+  Engineer. Builder. Problem solver.
+</p>
+<p class="hero-bio">
+  I'm driven by a passion for aerospace systems, mechanical design, and bringing ideas to life through both analysis and hands-on engineering projects. Welcome to my portfolio!
+</p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn btn-primary">View My Work</a>
+      <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── ABOUT ─────────────────────────────────────── -->
+  <section id="about">
+    <p class="section-label">About Me</p>
+    <h2 class="section-title">A bit about<br>who I am</h2>
+
+    <div class="about-grid">
+      <div class="about-text">
+        <p>
+          Hello, I’m Richard Sandoval! I recently graduated from the University of California, Los Angeles (Go Bruins!) 
+          with a Bachelor of Science in Aerospace Engineering from the Henry Samueli School of Engineering and Applied Science.
+        </p>
+        <p>
+          I’ve always been drawn to understanding how things work, especially mechanical systems, and I enjoy the process of 
+          taking ideas and turning them into something real, functional, and well designed. That curiosity is what pushed me 
+          into aerospace engineering, where I get to combine problem solving, design, and hands-on work, including manufacturing and building real components. 
+        </p>
+        <p>
+          Outside of engineering, I like staying active at the gym, practicing Muay Thai, trying new foods, and spending time with my dogs. 
+          I’ve found that balancing engineering with things I enjoy outside of it keeps me energetic and helps me stay creative. Feel free 
+          to reach out if you’d like to connect or chat! 
+          
+        </p>
+      </div>
+
+      <div class="about-details">
+        <div class="detail-item">
+          <p class="detail-label">Based in</p>
+          <p class="detail-value">Los Angeles, CA</p>
+        </div>
+        <div class="detail-item">
+          <p class="detail-label">Field</p>
+          <p class="detail-value">Aerospace Engineering</p>
+        </div>
+        <div class="detail-item">
+          <p class="detail-label">Currently</p>
+          <p class="detail-value">Production Assembler @ Parker Meggitt FSPSD</p>
+        </div>
+        <div class="detail-item">
+          <p class="detail-label">Open to</p>
+          <p class="detail-value">Employment Opportunities &amp; Networking</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── PROJECTS ───────────────────────────────────── -->
+ <section id="projects">
+  <p class="section-label">My Work</p>
+  <h2 class="section-title">Projects</h2>
+
+  <div class="projects-grid">
+
+    <div class="project-card fade-in" onclick="openModal('modal1')">
+      <span class="project-tag">Aerospace Project</span>
+      <h3 class="project-title">Rocket Design and Launch</h3>
+      <p class="project-desc">Designed and launched a single-stage carbon fiber rocket through hands-on work in aerodynamic design, structural analysis, and performance optimization. This project gave me experience balancing engineering theory with real-world testing, fabrication, and iterative problem solving.</p>
+      <span class="project-link">Click to View More →</span>
+    </div>
+
+    <div class="project-card fade-in" onclick="openModal('modal2')">
+      <span class="project-tag">Aerospace Project</span>
+      <h3 class="project-title">UAV Design</h3>
+      <p class="project-desc">Worked on the design and optimization of a UAV system, focusing on aerodynamics, performance, and mission-driven requirements. The project combined simulation, design iteration, and engineering analysis to achieve the desired performance metrics.</p>
+      <span class="project-link">Click to View More →</span>
+    </div>
+
+    <div class="project-card fade-in" onclick="openModal('modal3')">
+      <span class="project-tag">Automotive Engineering Project</span>
+      <h3 class="project-title">1973 Triumph Stag Restoration</h3>
+      <p class="project-desc">One of my favorite ongoing projects: restoring and modernizing a classic vehicle through mechanical repair, electrical integration, and custom system modifications. The project has involved hands-on problem solving across engine systems, wiring, fabrication, and component compatibility.</p>
+      <span class="project-link">Click to View More →</span>
+    </div>
+
+  </div>
+</section>
+
+<!-- ── MODALS ───────────────────────────────────── -->
+<div class="modal-overlay" id="modal-overlay" onclick="closeModal()"></div>
+
+<!-- Modal 1 -->
+<div class="modal" id="modal1">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <span class="project-tag">Aerospace Project</span>
+  <h2 class="modal-title">Rocket Design and Launch</h2>
+<div class="modal-images">
+  <img src="Rocket_finalpic.jpeg" alt="Project photo 1" class="modal-image">
+  <img src="rocket2.jpeg" alt="Project photo 2" class="modal-image">
+</div> 
+ <p class="modal-body">
+    Over an 11-week period, our team designed, built, analyzed, and successfully launched a single-stage carbon fiber rocket. The project involved an iterative engineering process that included SolidWorks design, material selection, manufacturing, 
+    and performance analysis through trajectory modeling and CFD simulations. Lightweight materials such as carbon fiber, fiberglass, and wood were used to optimize strength and efficiency while meeting key flight requirements.
+  </p>
+  <p class="modal-body">
+    Throughout development, we conducted extensive testing on aerodynamics, structural integrity, and recovery systems to validate performance and ensure mission success. The project concluded with a successful launch, demonstrating the effectiveness 
+    of our design, analysis, and manufacturing approach, as well as the importance of iteration and teamwork in aerospace engineering.
+  </p>
+  <a href="Critical Design Review.pptx.pdf" target="_blank" class="btn btn-primary modal-cta">
+    View Full Project Description →
+  </a>
+</div>
+
+<!-- Modal 2 -->
+<div class="modal" id="modal2">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <span class="project-tag">Aerospace Project</span>
+  <h2 class="modal-title">UAV Design</h2>
+<div class="modal-images">
+  <img src="UAV2.png" alt="Project photo 1" class="modal-image">
+  <img src="UAV1.png" alt="Project photo 2" class="modal-image">
+</div> 
+  <p class="modal-body">
+    Designed and optimized a mission-focused UAV intended for autonomous cargo resupply operations in forward operating environments. The project centered around developing a fast, efficient, and reliable aircraft capable of transporting critical supplies while meeting strict mission requirements such as range, payload capacity, speed, and short takeoff performance.
+  </p>
+  <p class="modal-body">
+    Using MATLAB and Simulink, the aircraft was iteratively refined through performance analysis and optimization methods to improve efficiency and overall system capability. The final design successfully met the intended mission objectives through autonomous flight simulation, demonstrating a balance between aerodynamic performance, weight optimization, and practical engineering design.
+  </p>
+  <a href="MAE 154 UAV Final Presentation.pptx.pdf" target="_blank" class="btn btn-primary modal-cta">
+    View Full Project Description →
+  </a>
+</div>
+
+<!-- Modal 3 -->
+<div class="modal" id="modal3">
+  <button class="modal-close" onclick="closeModal()">✕</button>
+  <span class="project-tag">Automotive Engineering Project</span>
+  <h2 class="modal-title">1973 Triumph Stag Restoration</h2>
+<div class="modal-images">
+  <img src="stag1.jpeg" alt="Project photo 1" class="modal-image">
+  <img src="stag2.jpeg" alt="Project photo 2" class="modal-image">
+</div> 
+  <p class="modal-body">
+    The restoration of my 1973 Triumph Stag has been one of my most hands-on and technically involved engineering projects. What began as a classic car restoration evolved into a full mechanical and systems integration project focused on improving reliability, performance, cooling, and overall drivability while preserving the character of the vehicle. The project has required diagnosing and resolving issues related to oil leaks, overheating, electrical faults, low power output, and aging components across multiple vehicle systems. What did you do?
+  </p>
+  <p class="modal-body">
+    Throughout the restoration, I have worked on transmission modifications to improve torque handling and durability, designed and installed an upgraded oil cooling system for the V8 engine, and carried out extensive electrical and bodywork improvements. The project has strengthened my understanding of mechanical systems, heat transfer, materials, manufacturing, and system integration while continuing to develop my hands-on engineering and problem-solving skills through real-world application.
+  </p>
+  <a href="project3.pdf" target="_blank" class="btn btn-primary modal-cta">
+    View Full Project Description →
+  </a>
+</div>
+
+  <hr class="divider">
+
+  <!-- ── RESUME ─────────────────────────────────────── -->
+  <section id="resume">
+    <p class="section-label">Background</p>
+    <h2 class="section-title">Resume</h2>
+
+    <!-- Education -->
+    <div class="resume-section fade-in">
+      <h3>Education</h3>
+      <div class="resume-item">
+        <div>
+          <p class="resume-role">Bachelor of Science in Aerospace Engineering</p>
+          <p class="resume-org">University of California, Los Angeles</p>
+        </div>
+        <p class="resume-date">2022 – 2025</p>
+      </div>
+    </div>
+
+    <!-- Experience -->
+    <div class="resume-section fade-in">
+      <h3>Experience</h3>
+        <div class="resume-item">
+        <div>
+          <p class="resume-role">Production Assembler</p>
+          <p class="resume-org">Parker Meggitt FSPSD - Simi Valley, CA</p>
+        </div>
+        <p class="resume-date">2025 – 2026</p>
+      </div>
+      <div class="resume-item">
+        <div>
+          <p class="resume-role">Automotive Technician Apprentice</p>
+          <p class="resume-org">Independent Shop - Los Angeles, CA</p>
+        </div>
+        <p class="resume-date">2015 - Present</p>
+      </div>
+      <div class="resume-item">
+        <div>
+          <p class="resume-role">CFD Research Internship</p>
+          <p class="resume-org">University of California, Los Angeles</p>
+        </div>
+        <p class="resume-date">2023 – 2025</p>
+      </div>
+    </div>
+
+    <!-- Skills -->
+    <div class="resume-section fade-in">
+      <h3>Skills</h3>
+      <div class="skills-grid">
+        <span class="skill-chip">Mechanical Design</span>
+        <span class="skill-chip">CAD Modeling</span>
+        <span class="skill-chip">Engineering Analysis</span>
+        <span class="skill-chip">Manufacturing and Fabrication</span>
+        <span class="skill-chip">Systems Integration</span>
+        <span class="skill-chip">Prototyping</span>
+        <span class="skill-chip">Problem Solving</span>
+      </div>
+    </div>
+
+    <!-- Download resume button -->
+    <a href="resume.pdf" class="btn btn-primary" download>Download Full Resume (PDF)</a>
+  </section>
+
+  <hr class="divider">
+
+  <!-- ── CONTACT ─────────────────────────────────────── -->
+  <section id="contact">
+    <p class="section-label">Say Hello</p>
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-wrapper">
+      <div class="contact-info">
+        <p>
+          Whether you have a question, an opportunity, or just want to say hi — 
+          my inbox is always open. I'll do my best to get back to you.
+        </p>
+
+        <div class="contact-links">
+          <a href="mailto:richard.sandoval21@icloud.com" class="contact-link">
+            <span class="icon">✉</span>
+            richard.sandoval21@icloud.com
+          </a>
+          <a href="https://www.linkedin.com/in/richsand/" target="_blank" class="contact-link">
+            <span class="icon">in</span>
+            LinkedIn
+          </a>
+          <a href="https://github.com/rich-sands" target="_blank" class="contact-link">
+            <span class="icon">⌥</span>
+            GitHub
+          </a>
+        </div>
+      </div>
+
+      <!-- Simple contact form (visual only — needs a service like Formspree to actually send) -->
+      <div class="contact-form">
+        <div class="form-group">
+          <label for="name">Name</label>
+          <input type="text" id="name" placeholder="Jane Smith">
+        </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" placeholder="jane@example.com">
+        </div>
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" rows="5" placeholder="What's on your mind?"></textarea>
+        </div>
+        <a href="mailto:richard.sandoval21@icloud.com" class="btn btn-primary">Send Message</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── FOOTER ─────────────────────────────────────── -->
+  <footer>
+    <span>© 2026 Richard Sandoval</span>
+    <span>Built with HTML &amp; CSS</span>
+  </footer>
+
+  <!-- ── SCROLL ANIMATION ─────────────────────────── -->
+  <script>
+  // Fade-in animation
+  const observer = new IntersectionObserver(
+    entries => entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    }),
+    { threshold: 0.1 }
+  );
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+  // Active nav link on scroll
+  const sections = document.querySelectorAll('section');
+  const navLinks = document.querySelectorAll('.nav-links a');
+
+  const navObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        navLinks.forEach(link => link.classList.remove('active'));
+        const id = entry.target.getAttribute('id');
+        const activeLink = document.querySelector(`.nav-links a[href="#${id}"]`);
+        if (activeLink) activeLink.classList.add('active');
+      }
+    });
+  }, { threshold: 0.4 });
+
+  sections.forEach(s => navObserver.observe(s));
+
+// Modal open/close
+function openModal(id) {
+  const modal = document.getElementById(id);
+  document.getElementById('modal-overlay').style.display = 'block';
+  modal.style.display = 'flex';
+  setTimeout(() => modal.classList.add('open'), 10);
+  document.body.style.overflow = 'hidden';
+}
+
+function closeModal() {
+  document.querySelectorAll('.modal').forEach(m => {
+    m.classList.remove('open');
+    setTimeout(() => m.style.display = 'none', 300);
+  });
+  document.getElementById('modal-overlay').style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Close modal with Escape key
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') closeModal();
+});
+
+</script>
+
+</body>
+</html>
